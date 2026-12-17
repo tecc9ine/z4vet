@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 110" fill="none">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".4" stop-color="#f8fcff"/>
+      <stop offset=".73" stop-color="#dae6f6"/>
+      <stop offset="1" stop-color="#9bb4cf"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c4e8ff"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="
+      M0 0H96V22L44 81H91L84 107H0V84L52 26H0Z
+      M90 107 123 0H166L196 107H162L158 88H128L123 107Z M133 65H153L144 23Z
+      M173 0H208L225 78L244 0H279L246 107H204Z
+      M283 0H372L365 25H315V41H359L353 64H315V82H367V107H283Z
+      M380 0H475V27H443V107H410V27H373Z"/>
+  </defs>
+  <g transform="translate(24 1) skewX(-12)">
+    <use href="#letters" y="2" fill="#456897"/>
+    <use href="#letters" fill="url(#ice)" stroke="url(#edge)" stroke-width="1"/>
+  </g>
+</svg>

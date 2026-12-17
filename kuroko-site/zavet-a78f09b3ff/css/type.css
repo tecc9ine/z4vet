@@ -1,0 +1,85 @@
+@font-face {
+  font-family:oswald; font-weight:200 700; font-display:swap;
+  src:url("../assets/fonts/oswald-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212;
+}
+@font-face {
+  font-family:oswald; font-weight:200 700; font-display:swap;
+  src:url("../assets/fonts/oswald-cyrillic.woff2") format("woff2");
+  unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family:onest; font-weight:100 900; font-display:swap;
+  src:url("../assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212;
+}
+@font-face {
+  font-family:onest; font-weight:100 900; font-display:swap;
+  src:url("../assets/fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* Keep the court on its original inherited font stack. */
+#z-features, .hub-footer, body:not(.z-home) #app, #nav, .tools, #modal {
+  --body: Onest, system-ui, sans-serif;
+  --display: Oswald, 'Arial Narrow', sans-serif;
+  --mono: var(--body);
+  font-family:var(--body);
+  font-kerning:normal;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.012em;
+}
+#nav a { font:560 clamp(12px,.95vw,15px)/1.25 var(--body); letter-spacing:-.018em }
+#nav a.on { font-weight:730 }
+.hub-head h2,body:not(.z-home) #app h1 {
+  font:650 clamp(42px,4.7vw,76px)/1.1 var(--display);
+  letter-spacing:-.037em;
+  padding-bottom:.09em;
+  text-wrap:balance;
+}
+.hub-head h2 { gap:.26em }
+.hub-head .z-stripes { width:.41em; height:.63em; margin:.12em 0 0 .08em }
+.hub-tile h3 {
+  font:610 clamp(24px,2.28vw,36px)/1.1 var(--display);
+  letter-spacing:-.022em;
+  text-shadow:none;
+  top:calc(var(--pad) - .09em);
+}
+.hub-gallery h3 { font-size:clamp(29px,2.65vw,44px) }
+.hub-player strong {
+  font:670 clamp(33px,3.85vw,62px)/1.13 var(--display);
+  transform:skewX(-7deg); transform-origin:left bottom;
+  letter-spacing:-.026em;
+  margin:5px 0 0 -.055em;
+}
+.hub-player small { text-transform:none; font-weight:540; letter-spacing:.035em }
+.hub-player small b { font-weight:750 }
+.hub-slide em { font-family:var(--display); font-weight:700; font-style:normal; letter-spacing:-.04em }
+.hub-pair span { font:540 clamp(16px,1.35vw,21px)/1.2 var(--display); letter-spacing:-.012em }
+.hub-pair b { font-family:var(--body); font-weight:640 }
+.hub-count { top:calc(var(--pad) + clamp(32px,2.9vw,46px)) }
+.hub-subhead h3 { font:675 clamp(22px,2vw,32px)/1.18 var(--body);letter-spacing:-.044em }
+.hub-story strong { font:680 clamp(25px,2.32vw,40px)/1.12 var(--body);letter-spacing:-.042em }
+.hub-more,.hub-footer nav,#hub-search::placeholder { font-weight:520;letter-spacing:-.015em }
+.hub-footer small { text-transform:none; letter-spacing:.015em; font-weight:520 }
+.hub-footer .hub-wordmark { mask-image:none;opacity:1;filter:none }
+.hub-wordmark img { opacity:.83;transition:opacity .35s }
+.hub-wordmark:hover img { opacity:1 }
+[data-theme=light] .hub-wordmark img { filter:brightness(.15) }
+#app .card .cb h3,.tier-name b { font:570 clamp(18px,1.52vw,25px)/1.16 var(--display); letter-spacing:-.016em }
+#app .char-head h1 { transform:skewX(-6deg); transform-origin:left bottom }
+#app .card .meta { font:500 13px/1.4 var(--body);letter-spacing:.005em }
+#app :is(.tier-value,time,.tier-place,.num) { font-family:var(--body); font-variant-numeric:tabular-nums; letter-spacing:0 }
+@media(max-width:940px) {
+  .hub-pair span {font-size:15px}
+  .hub-tier h3,.hub-codes h3 {font-size:21px}
+}
+@media(max-width:760px) {
+  .hub-head h2 {font-size:clamp(36px,9.9vw,50px)}
+  .hub-gallery h3 {font-size:27px}
+  .hub-player strong {font-size:clamp(31px,8.8vw,44px)}
+  .hub-teams h3,.hub-talk h3,.hub-tier h3,.hub-codes h3 {font-size:clamp(18px,5.25vw,25px)}
+  .hub-count {top:calc(var(--pad) + 27px)}
+  .hub-pair span {font-size:clamp(14px,4vw,18px)}
+  #nav a {font-size:16px}
+}

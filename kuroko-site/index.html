@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta name="zavet-release" content="zavet-a78f09b3ff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c11">
+  <title>ZAVET — Kuroko no Basket: Street Rivals EU</title>
+  <link rel="icon" href="zavet-a78f09b3ff/favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.theme==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="zavet-a78f09b3ff/css/style.css">
+  <link rel="stylesheet" href="zavet-a78f09b3ff/css/home.css">
+  <link rel="stylesheet" href="zavet-a78f09b3ff/css/portal.css">
+  <link rel="stylesheet" href="zavet-a78f09b3ff/css/type.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header"><div class="header-inner">
+    <a class="logo" href="#/" aria-label="ZAVET — KnB Street Rivals EU"><img id="hdr-logo" src="zavet-a78f09b3ff/favicon.svg" width="42" height="42" alt=""><span>ZAVET<small>Street Rivals EU</small></span></a>
+    <nav id="nav"></nav>
+    <div class="tools"><button type="button" class="iconbtn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button type="button" class="iconbtn" id="theme" aria-label="Theme"></button>
+      <div class="seg" role="group" aria-label="Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
+      <button type="button" class="iconbtn notif-btn" id="notif-btn" aria-label="Notifications" hidden><svg class="icon" aria-hidden="true"><use href="zavet-a78f09b3ff/assets/icons.svg#bell"></use></svg><span class="notif-badge" id="notif-badge" hidden>0</span></button>
+      <a class="iconbtn" id="acc" href="#/login" aria-label="Account"></a></div>
+  </div></header>
+  <main id="app" aria-busy="true"><div class="loading" role="status"></div></main>
+  <footer class="site-footer" id="footer" hidden></footer>
+  <dialog id="modal" aria-label="Details"></dialog>
+  <script>
+    // Start the local route without waiting for the remote SDK.
+    window.sbReady = new Promise(resolve => {
+      const sdk = document.createElement('script');
+      sdk.src = 'zavet-a78f09b3ff/vendor/supabase.js';
+      sdk.onload = sdk.onerror = resolve;
+      document.head.append(sdk);
+    });
+  </script>
+  <script src="zavet-a78f09b3ff/config.js"></script><script src="zavet-a78f09b3ff/js/i18n.js"></script><script src="zavet-a78f09b3ff/js/db.js"></script><script src="zavet-a78f09b3ff/js/ranks.js"></script><script src="zavet-a78f09b3ff/js/logo.js"></script><script src="zavet-a78f09b3ff/js/ranking.js"></script><script src="zavet-a78f09b3ff/js/kit.js"></script><script src="zavet-a78f09b3ff/js/community.js"></script><script src="zavet-a78f09b3ff/js/notifications.js"></script><script src="zavet-a78f09b3ff/js/ball.js"></script><script src="zavet-a78f09b3ff/js/portal.js"></script><script src="zavet-a78f09b3ff/js/home.js"></script><script src="zavet-a78f09b3ff/js/app.js"></script><script src="zavet-a78f09b3ff/js/fx.js" defer></script>
+</body>
+<!-- ZAVET -->
+</html>

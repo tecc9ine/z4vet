@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 262">
+  <title>ZAVET</title>
+  <g fill="#cbd9ed" fill-rule="evenodd" transform="translate(32 0) skewX(-7)">
+    <path d="M0 0H188V52L78 205H190L176 262H0V210L110 57H0Z"/>
+    <path d="M188 262L250 0H354L416 262H345L337 218H267L259 262ZM278 164H326L302 39Z"/>
+    <path d="M366 0H440L478 206L516 0H590L528 262H428Z"/>
+    <path d="M602 0H772V56H672V102H757V157H672V206H772V262H602Z"/>
+    <path d="M784 0H968V57H911V262H841V57H784Z"/>
+  </g>
+</svg>

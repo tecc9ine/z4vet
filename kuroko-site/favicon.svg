@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>z4vet</title>
+<defs>
+ <linearGradient id="metal" x1=".2" y1="0" x2=".65" y2="1">
+  <stop stop-color="#90caff"/><stop offset=".13" stop-color="#fff"/><stop offset=".29" stop-color="#7e98bc"/><stop offset=".38" stop-color="#203b69"/><stop offset=".44" stop-color="#66ceff"/><stop offset=".52" stop-color="#fff"/><stop offset=".66" stop-color="#a3c4ec"/><stop offset=".74" stop-color="#294b8d"/><stop offset=".82" stop-color="#438cff"/><stop offset=".96" stop-color="#d9ffff"/>
+ </linearGradient>
+ <linearGradient id="rim" x2=".9" y2=".25"><stop stop-color="#4d96ff"/><stop offset=".29" stop-color="white"/><stop offset=".5" stop-color="#5e8de0"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#55ddff"/></linearGradient>
+</defs>
+<path fill="url(#metal)" stroke="url(#rim)" stroke-width="2" d="M9 32Q15 9 37 9H84C98 9 95 24 84 34L43 67Q39 71 46 71Q75 74 91 61Q84 91 61 91H16C2 91 5 76 16 66L57 33Q61 29 54 29Q24 26 9 39Z"/>
+<path fill="#092557" opacity=".65" d="M12 35Q23 19 59 23C80 26 35 50 20 65L56 33Q60 29 54 29Q25 26 12 35M88 65Q77 81 41 77C20 74 65 50 80 35L44 67Q40 71 46 71Q75 74 88 65"/>
+<path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.6" d="M20 19Q27 12 45 13L77 12M80 81Q73 88 55 87L23 88M27 65L70 31"/>
+</svg>

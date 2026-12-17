@@ -1,0 +1,451 @@
+/* Keep the original header controls and mobile menu. */
+.site-header {
+  --bar:76px;
+  padding:0;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  border-bottom:1px solid var(--line2);
+}
+.header-inner {
+  max-width:1920px;
+  min-height:var(--bar);
+  padding:0 4%;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  backdrop-filter:none;
+  transition:min-height .25s;
+}
+.z-home .site-header {
+  position:fixed;
+  width:100%;
+  background:linear-gradient(#020814e8,#03102365);
+  border-color:#abbfff29;
+  color:white;
+  --text:#fff;
+  --text2:#dce7fa;
+  --muted:#a0b2cc;
+  --glass2:#c3dbff09;
+  --line:#c3dbff2e;
+  --s3:#264262;
+}
+.z-scrolled .site-header,.z-home .site-header.open { background:#030b18f2; backdrop-filter:blur(12px) }
+.z-scrolled .header-inner { min-height:62px }
+.logo { gap:8px; font:italic 1000 22px/1 Arial,sans-serif; letter-spacing:-.055em }
+.logo small { display:none }
+#hdr-logo { width:43px; height:43px }
+.tools { gap:10px }
+.tools .iconbtn { border-radius:50%; background:transparent }
+#acc { border-color:var(--line2); background:var(--glass2) }
+.z-home #acc { border-color:#bedcff55 }
+#theme { border-color:transparent }
+.tools .iconbtn .icon { width:20px; height:20px }
+.tools .seg { padding:3px; border-radius:9px }
+.tools .seg button { padding:5px 9px; font-size:12px; border-radius:6px }
+.z-home .seg button.on { background:#c7deff26 }
+@media (min-width:1181px) {
+  #nav { align-self:stretch; gap:clamp(10px,1.52vw,32px); justify-content:safe center }
+  #nav a { padding:0; border-radius:0; font-size:clamp(13px,.96vw,16px); font-weight:550 }
+  #nav a .icon { display:none }
+  #nav a.on,#nav a:hover { color:var(--text); background:transparent; transform:none }
+  .z-home #nav a.on { color:#9ddaff }
+  #nav a::after { bottom:0; width:100%; height:2px; background:#47baff; box-shadow:0 -2px 14px #0f9dff }
+  #nav a:hover::after { transform:translateX(-50%) scaleX(.65) }
+}
+@media (min-width:1181px) and (max-width:1350px) {
+  .header-inner { padding-inline:2% }
+  #nav { gap:1.1vw }
+}
+@media (max-width:1180px) {
+  .site-header { --bar:64px }
+  .header-inner { gap:0 }
+  #menu { order:5; border-radius:10px }
+  #nav { visibility:hidden }
+  .site-header.open #nav { visibility:visible; max-height:calc(95svh - var(--bar)); overflow:auto; padding-block:10px 18px }
+  .site-header.open .header-inner { padding-top:11px }
+  .z-home #nav a.on { color:#88d6ff }
+}
+@media (max-width:560px) {
+  .site-header { --bar:58px }
+  .z-scrolled .header-inner { min-height:54px }
+  .logo { font-size:17px; gap:4px }
+  #hdr-logo { width:32px; height:32px }
+  .tools { gap:4px }
+  .tools .iconbtn { width:34px; height:36px }
+  .tools .seg button { padding:4px 6px; font-size:11px }
+  #nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #nav a { font-size:13px; padding:11px 7px }
+}
+@media (max-width:385px) { .logo span + span { display:none } }
+
+/* A sticky camera and overlapping content share one stretch of native scroll. */
+.z-home main { max-width:none; padding:0; width:100%; min-width:0 }
+.z-home .aurora,.z-home::before,.z-home::after { display:none }
+.z-home { --z-blue:#57b8ff; --gutter:max(7vw,(100vw - 1630px)/2); --run:55vh; --run:55svh }
+[data-theme=light] .z-content { --z-blue:#075dc5 }
+.z-story { background:#030914 }
+.z-story::after { content:""; display:block; height:var(--run) }
+.z-scene {
+  --travel:0;
+  --rush:0;
+  --x:var(--px,0);
+  --y:var(--py,0);
+  position:sticky;
+  top:0;
+  min-height:100vh;
+  min-height:100svh;
+  isolation:isolate;
+  overflow:hidden;
+  color:white;
+  background:#020914;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  padding:115px var(--gutter) 104px;
+}
+.z-camera,.z-vignette,.z-light,.z-dust,.z-rush {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.z-camera {
+  transform-origin:51% 78%;
+  transform:translate3d(calc(var(--x)*-16px),calc(var(--y)*-12px - var(--travel)*12%),0)
+            scale(calc(1.02 + var(--travel)*.75 - var(--rush)*.08));
+}
+.z-arena { width:100%; height:100%; display:block }
+.z-light {
+  z-index:0;
+  background:radial-gradient(ellipse 26% 56% at 74% 22%,#53bbff57,transparent 85%),
+             radial-gradient(ellipse 20% 8% at 53% 78%,#0091ff88,transparent);
+  mix-blend-mode:screen;
+  translate:calc(100px * var(--x)) calc(70px * var(--y));
+  transition:translate .6s ease-out;
+  animation:z-breathe 5s ease-in-out infinite alternate;
+}
+.z-vignette {
+  background:linear-gradient(90deg,#00071275,#020a1744 35%,transparent 61%),
+             linear-gradient(0deg,#010610ef,transparent 20%,transparent 83%,#00132e2b);
+}
+.z-dust { transform:translate3d(calc(var(--x)*44px),calc(var(--y)*30px),0) scale(calc(1 + var(--travel)*1.8)) }
+.z-dust i {
+  position:absolute;
+  height:2px;
+  width:2px;
+  border-radius:50%;
+  background:#b7edff;
+  box-shadow:0 0 6px 1px #008cff, -31px 42px 1px #35acffc7, 52px -25px 0 #4cbaff96;
+  animation:z-float 9s linear infinite;
+}
+.z-dust i:nth-child(3n) { width:5px; height:2px; rotate:-38deg; animation-duration:6s }
+@keyframes z-breathe { from { opacity:.14 } to { opacity:.68 } }
+@keyframes z-float {
+  0%,100% { opacity:0 }
+  22%,54% { opacity:.9 }
+  100% { translate:47px -84px }
+}
+.z-rush { z-index:1; background:linear-gradient(0deg,var(--bg),#030b18 75%); opacity:calc(var(--travel)*.84) }
+.z-scene::after {
+  content:"";
+  position:absolute;
+  inset:42% -10% -10%;
+  pointer-events:none;
+  background:radial-gradient(ellipse 55% 4% at 43% 50%,#c1f5ff99,#007aff44 42%,transparent 94%),
+             radial-gradient(ellipse 80% 25% at 43% 50%,#097fff80,transparent 80%);
+  opacity:var(--rush);
+  transform:perspective(500px) rotateX(50deg) translateY(calc((var(--travel) - .45)*125%));
+}
+.z-copy {
+  width:clamp(450px,40vw,808px);
+  max-width:100%;
+  opacity:calc(1 - var(--travel)*1.85);
+  transform-origin:left bottom;
+  transform:translate3d(0,calc(var(--travel)*-32vh),0) scale(calc(1 - var(--travel)*.15));
+}
+.z-game,.z-chapter,.z-controls button {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font:700 clamp(11px,.89vw,16px)/1.4 var(--body);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.z-game { color:#adceea; margin-left:.3vw; overflow-wrap:anywhere }
+.z-stripes {
+  width:22px; height:1.08em;
+  background:linear-gradient(90deg,#1681ff 23%,transparent 23% 38%,#36aaff 38% 61%,transparent 61% 77%,#86ddff 77%);
+  transform:skewX(-24deg);
+  flex:none;
+}
+.z-copy h1 {
+  width:100%;
+  margin:clamp(18px,2.8vh,36px) 0 clamp(18px,3vh,36px) -.3vw;
+  translate:calc(var(--x)*12px) calc(var(--y)*10px);
+  transition:translate .4s ease-out;
+}
+.z-copy h1 svg { display:block; width:100%; overflow:visible; fill:#f2f7ff; font:700 123px/1 Oswald,sans-serif; letter-spacing:-4px }
+.z-copy h1 small { display:block; margin:.62em .6em 0 0; text-align:right; font:420 clamp(14px,1.22vw,22px)/1.1 Onest,sans-serif; letter-spacing:.03em; text-transform:none; color:#aec5e1 }
+.z-copy h1 small b { font-weight:680; color:#e2f3ff; letter-spacing:-.015em }
+#hdr-logo { object-fit:contain; flex:none }
+.z-copy p {
+  color:#d2dfef;
+  max-width:25em;
+  font-size:clamp(18px,1.43vw,27px);
+  line-height:1.52;
+  margin:0;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.z-actions { display:flex; gap:14px; margin-top:clamp(24px,4.4vh,52px) }
+.z-actions a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.8em;
+  padding:0 1.55em;
+  min-height:clamp(52px,4.05vw,70px);
+  font-size:clamp(14px,1.05vw,20px);
+  line-height:1.2;
+  font-weight:650;
+  text-align:center;
+  white-space:nowrap;
+  border-radius:10px;
+  color:#f8fbff;
+  border:1px solid #a7d5ff70;
+  background:linear-gradient(115deg,#102a44cc,#071326cf);
+  box-shadow:inset 0 1px #fff1;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.z-actions .z-primary {
+  background:linear-gradient(115deg,#138aff,#0959ed);
+  border-color:#409eff;
+  box-shadow:0 7px 32px #005bff47,inset 0 1px #ffffff38;
+}
+.z-actions .icon { width:1.3em; height:1.3em; stroke-width:2; transition:transform .3s }
+.z-actions a:hover { transform:translateY(-3px); border-color:#9bdbff; box-shadow:0 8px 32px #006bff69 }
+.z-primary:hover .icon { transform:translateX(4px) }
+.z-copy > * { animation:z-intro .72s cubic-bezier(.19,.8,.22,1) backwards }
+.z-copy h1 { animation-delay:.07s }
+.z-copy p { animation-delay:.14s }
+.z-actions { animation-delay:.21s }
+@keyframes z-intro { from { opacity:0; transform:translateY(20px) } }
+.z-controls {
+  position:absolute;
+  inset:auto var(--gutter) max(3.6vh,20px);
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  color:#e2edfa;
+  opacity:calc(1 - var(--travel)*6);
+}
+.z-controls button { border:none; background:none; padding:0; height:44px; font-size:11px; gap:12px; letter-spacing:.15em }
+.z-links { display:flex; gap:10px; margin-left:-10px }
+.z-links a { display:grid; place-items:center; width:44px; height:44px; transition:color .2s,transform .2s }
+.z-links a:hover { transform:translateY(-3px); color:#75caff }
+.z-links svg { width:22px; height:22px }
+.z-links a[aria-label=Discord] svg { width:29px; height:29px }
+.z-down svg { width:17px; height:26px; color:#92d3ff }
+.z-down path { stroke-linecap:round; stroke-width:2.5; animation:z-scroll 1.8s ease-in-out infinite }
+@keyframes z-scroll { 60% { transform:translateY(5px); opacity:.28 } }
+.z-controls button:hover { color:#73caff }
+
+/* The light pool stays on the parquet as the camera passes under the ball. */
+.z-stage {
+  --diameter:min(32vw,52svh,660px);
+  --drift:-21vw;
+  position:absolute;
+  inset:0 0 0 48%;
+  z-index:-1;
+  pointer-events:none;
+}
+.z-flight, .z-pool {
+  position:absolute;
+  left:50%;
+  width:var(--diameter);
+  translate:-50% -50%;
+}
+.z-flight {
+  top:48%;
+  aspect-ratio:1;
+  opacity:clamp(0, (1 - var(--travel))*2.3, 1);
+  transform:translate3d(calc(var(--travel)*var(--drift)),calc(-44%*var(--travel)*var(--travel)),0)
+            scale(calc(1 - var(--rush)*.21 + var(--travel)*var(--travel)*.94));
+}
+.z-flight::before {
+  content:"";
+  position:absolute;
+  inset:-33%;
+  border-radius:50%;
+  background:radial-gradient(closest-side,#0078ff00 38%,#039dff9c 55%,#007cff5e 63%,#004eff1a 80%,transparent);
+  translate:calc(var(--x)*32px) calc(var(--y)*22px);
+  transition:translate .55s ease-out;
+  animation:z-breathe 3.4s ease-in-out infinite alternate;
+}
+.z-ball {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#020911;
+  box-shadow:0 0 3px #c6efff,0 0 16px #00a6ff8c,0 0 52px #0067ff80;
+  translate:calc(var(--x)*21px) calc(var(--y)*16px);
+  transition:translate .45s ease-out;
+  animation:z-float-ball 6s ease-in-out infinite;
+}
+.z-ball canvas, .z-ball img { position:absolute; inset:0; display:block; width:100%; height:100% }
+.z-ball img { animation:z-roll 13s ease-in-out alternate infinite; border-radius:50% }
+.z-ball img:not([hidden]) + canvas { opacity:0 }
+@keyframes z-roll { from { transform:rotate(-9deg) } to { transform:rotate(38deg) } }
+@keyframes z-float-ball { 0%,100% { transform:translateY(1.7%) } 50% { transform:translateY(-1.7%) } }
+.z-pool {
+  top:81%;
+  height:12%;
+  transform:translate3d(calc(var(--x)*9px),calc(var(--travel)*-75%),0) scale(calc(1 + var(--travel)));
+  background:radial-gradient(ellipse closest-side,#01061cec 5%,#01122cbb 39%,#004ab864 64%,transparent);
+  opacity:calc(1 - var(--travel));
+}
+.z-pool::before {
+  content:"";
+  position:absolute;
+  inset:-26% 10% -140%;
+  background:url("../assets/images/basketball.webp") center bottom/100% 185% no-repeat;
+  transform:scaleY(-1);
+  opacity:.6;
+  filter:blur(6px);
+  mask-image:linear-gradient(transparent,#000 84%,transparent);
+}
+.z-pool::after {
+  content:"";
+  position:absolute;
+  inset:0 -20%;
+  background:radial-gradient(ellipse 50% 10%,#66dbff80,#037fff5c 44%,transparent 86%);
+  animation:z-breathe 3s ease-in-out infinite alternate;
+}
+/* Compact layouts reframe the artwork above the controls. */
+@media (min-aspect-ratio: 19/10) {
+  .z-arena { object-fit:cover; object-position:center 25% }
+  .z-copy { width:min(41vw,92vh) }
+}
+@media (max-width:1100px) {
+  .z-home { --gutter:5vw }
+
+  .z-actions { gap:10px }
+  .z-actions a { padding-inline:1.15em }
+
+}
+@media (min-width:761px) and (max-aspect-ratio: 7/5) {
+  .z-camera { top:4%; bottom:2% }
+  .z-arena { object-fit:cover; object-position:74% center }
+  .z-vignette { background:linear-gradient(0deg,#020914 2%,transparent 24%,transparent 82%,#020914 96%),linear-gradient(90deg,#020914ca,transparent 75%) }
+  .z-copy { width:47vw }
+  .z-stage { --diameter:37vw; left:50% }
+  .z-actions { flex-wrap:wrap }
+  .z-actions a { min-width:235px }
+}
+/* Reserve an independent top row for the ball in portrait. */
+@media (orientation:portrait) {
+  .z-home { --gutter:6vw; --run:42svh }
+  .z-scene {
+    padding:60px var(--gutter) max(74px,9svh);
+    grid-template-rows:minmax(215px,1fr) auto;
+    align-items:stretch;
+  }
+  .z-stage {
+    position:relative; inset:auto; container-type:size;
+    --drift:0vw;
+  }
+  .z-flight, .z-pool { width:min(63vw,29svh); width:min(68vw,73cqh) }
+  .z-flight { top:46% }
+  .z-pool { top:88%; height:10% }
+  .z-copy { width:min(100%,520px); justify-self:center; text-align:center; transform-origin:center }
+  .z-game { font-size:clamp(9px,2.32vw,13px); gap:9px; justify-content:center; letter-spacing:.105em }
+  .z-stripes { width:17px }
+  .z-copy h1 { margin:14px auto; width:93% }
+  .z-copy p { font-size:clamp(16px,3.2vw,21px); margin:auto; line-height:1.45 }
+  .z-actions { margin-top:22px; flex-wrap:nowrap }
+  .z-actions a { flex:1; min-width:0; font-size:14px; min-height:50px; padding:0 10px }
+  .z-camera { inset:0 0 auto; height:78%; transform-origin:50% 50% }
+  .z-arena { object-fit:cover; object-position:76% center }
+  .z-vignette { background:linear-gradient(180deg,#020914a6 0%,transparent 15%,transparent 42%,#020914d1 63%,#020914 77%,#041328 100%) }
+  .z-light { background:radial-gradient(ellipse 54% 38% at 56% 28%,#348eff79,transparent) }
+  .z-controls { bottom:max(14px,env(safe-area-inset-bottom)); inset-inline:6%; display:flex; justify-content:space-between }
+  .z-links { gap:0; margin-left:-6px }
+  .z-links a { width:36px }
+  .z-links svg { width:19px }
+  .z-controls .z-down { font-size:clamp(8px,2.55vw,11px); letter-spacing:.08em; gap:8px }
+  .z-down svg { width:14px }
+  .z-dust i { box-shadow:0 0 6px 1px #008cff, -28px 38px 0 #35acffcb }
+  .z-dust i:nth-child(n+29) { display:none }
+}
+
+@media (max-width:540px) {
+  .z-actions { flex-direction:column }
+  .z-copy { width:100%; max-width:405px }
+  .z-copy p { max-width:23em }
+  .z-camera { height:72% }
+  .z-scene { padding-bottom:72px }
+  .z-vignette { background:linear-gradient(#020914bf 0%,transparent 16%,transparent 42%,#020914d6 57%,#020914 71%,#041328) }
+}
+@media (max-width:760px) and (orientation: landscape) {
+  .z-scene { padding:90px 5% 80px; align-items:center }
+  .z-camera { inset:0; height:100% }
+  .z-arena { object-position:center 22% }
+  .z-vignette { background:linear-gradient(90deg,#020914b0,transparent 78%),linear-gradient(0deg,#020914,transparent 25%) }
+  .z-copy { width:52%; text-align:left; justify-self:start }
+  .z-game { font-size:9px; justify-content:start }
+  .z-copy h1 { margin:12px 0 }
+  .z-copy p { font-size:14px; margin:0 }
+  .z-actions { margin-top:14px }
+  .z-actions a { white-space:normal; font-size:12px; gap:6px; min-height:44px }
+}
+
+.z-away .z-ball, .z-away .z-ball img, .z-away .z-light, .z-away .z-down path { animation-play-state:paused }
+@media (max-height:710px) and (max-width:540px) {
+  .z-scene { padding-block:56px 60px }
+  .z-camera { height:68% }
+  .z-copy h1 { width:83%; margin:10px auto }
+  .z-copy p { font-size:15px; line-height:1.4 }
+  .z-actions { margin-top:16px; gap:8px }
+  .z-actions a { min-height:45px }
+  .z-controls { bottom:6px }
+  .z-scene { grid-template-rows:minmax(165px,1fr) auto }
+}
+@media (max-height:550px) and (orientation:landscape) {
+  .z-scene { padding-block:76px 63px }
+  .z-copy { width:min(48vw,440px) }
+  .z-copy p { line-height:1.35; font-size:14px }
+  .z-actions { margin-top:12px; flex-wrap:nowrap }
+  .z-actions a { min-width:0; min-height:44px; font-size:12px; white-space:normal }
+  .z-controls { bottom:6px }
+  .z-stage { --diameter:min(34vw,54svh); top:10% }
+  .z-copy h1 { width:min(90%,60vh); margin:9px 0 }
+  .z-game { font-size:9px }
+}
+@media (min-width:761px) and (max-width:960px) and (orientation:landscape) {
+  .z-copy { width:48vw }
+  .z-actions a { padding-inline:10px; font-size:13px; min-width:0; white-space:normal }
+}
+@media (max-width:360px) and (orientation:portrait) {
+  .z-copy p { font-size:14px }
+  .z-game { font-size:8px }
+  .z-actions { margin-top:12px }
+}
+.z-still { --run:0px }
+.z-still + .z-content { margin-top:0; padding-top:28px }
+.z-still .z-scene { --x:0; --y:0; position:relative }
+.z-still .z-dust i { opacity:.58 }
+.z-still .z-light { opacity:.34 }
+.z-still * { animation:none; transition:none }
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .z-home { --run:0px }
+  .z-content { margin-top:0 }
+}
+
+/* Low-end devices and inactive hero layers */
+.z-away .z-dust i,.z-away .z-flight::before,.z-away .z-pool::after { animation-play-state:paused }
+.z-lite .z-dust i:nth-child(even) { display:none }
+.z-lite .z-dust i { box-shadow:0 0 5px #008cff }
+
+.z-lite .z-camera { --x:0; --y:0 }

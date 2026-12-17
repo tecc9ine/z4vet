@@ -1,0 +1,108 @@
+// Локализация RU/EN. Имена персонажей, позиции (PG/SG/SF/PF/C) и названия атрибутов не переводятся.
+const I={lang:localStorage.lang==='en'?'en':'ru',T:{ru:{},en:{}},ui:{ru:{},en:{}}};
+const add=(l,o)=>Object.assign(I.T[l],o);
+add('ru',{home:'Главная',characters:'Персонажи',compare:'Сравнение',news:'Новости',codes:'Коды',tier:'Тир-лист',guides:'Гайды',builds:'Билды',team:'Поиск команды',about:'О проекте',projects:'Проекты',
+sub:'Неофициальный гайд и помощник от z4vet',search:'Поиск',allteams:'Все команды',byteam:'По командам',byname:'По имени',details:'Подробнее',nodesc:'Описание пока не добавлено.',notier:'Тир-лист ещё не загружен.',zoom:'Нажмите на картинку, чтобы увеличить',choose:'Выберите персонажа',style:'Стиль игры',str:'Сильные стороны',weak:'Слабые стороны',tips:'Советы',extra:'Дополнительно',yt:'Видеогайд на YouTube',noguide:'Гайда для этого персонажа пока нет.',nobuild:'Билдов для этого персонажа пока нет.',build:'Рекомендуемый билд',upg:'Улучшения',nick:'Никнейм',rank:'Требуемый ранг',pos:'Позиция',server:'Сервер',slots:'Занято мест в команде',desc:'Описание',contact:'Контакты',submit:'Отправить на модерацию',sent:'Готово! Объявление появится после проверки.',err:'Проверьте поля формы.',wait:'Подождите минуту перед повторной отправкой.',nodb:'База данных не подключена.',all:'Все',newest:'Сначала новые',open:'Больше свободных мест',noads:'Пока нет объявлений.',board:'Объявления',newad:'Подать объявление',about1:'Это независимый фан-сайт-справочник по Kuroko no Basket: Street Rivals EU, созданный z4vet. Цель — собрать полезную информацию об игре в одном месте.',unoff:'Проект неофициальный и не связан с разработчиками игры.',
+fanGuide:'Фан-гайд',homeIntro:'Персонажи, статы, коды и новости — в одном фан-справочнике.',quickAccess:'Быстрый доступ',playbook:'На площадку',charactersIntro:'Составы школьных команд',tierIntro:'Рейтинг персонажей',teamIntro:'Найди партнёров для игры',compareIntro:'Сравни статы двух персонажей',codesIntro:'Актуальные коды с наградами',newsIntro:'Обновления и патчи',author:'Telegram автора',sort:'Сортировка',noresults:'Персонажи не найдены. Измените поиск или фильтр.',navigation:'Основная навигация',close:'Закрыть',zoomIn:'Увеличить тир-лист',zoomOut:'Уменьшить тир-лист',loading:'Загрузка…',loadError:'Не удалось загрузить данные. Обновите страницу.',
+position:'Позиция',allpos:'Все позиции',offense:'Атака',defense:'Защита',general:'Общие',overview:'Обзор',noval:'не указано',back:'Назад',back2:'К списку',statsEmpty:'Статы ещё не заполнены.',
+pickA:'Первый персонаж',pickB:'Второй персонаж',cmpEmpty:'Выберите двух персонажей для сравнения.',higher:'выше',
+newsEmpty:'Новостей пока нет.',readMore:'Читать',source:'Источник',published:'Опубликовано',codesEmpty:'Активных кодов пока нет.',copy:'Копировать',copied:'Скопировано',reward:'Награда',active:'Активен',expired:'Истёк',expiresAt:'до',
+Update:'Обновление',Maintenance:'Тех. работы',Event:'Ивент',Announcement:'Анонс',
+login:'Войти',register:'Регистрация',logout:'Выйти',email:'Email',password:'Пароль',password2:'Повторите пароль',username:'Имя пользователя',forgot:'Забыли пароль?',noacc:'Нет аккаунта?',haveacc:'Уже есть аккаунт?',sendReset:'Отправить ссылку',resetTitle:'Новый пароль',saveNew:'Сохранить пароль',account:'Аккаунт',profile:'Профиль',myProfile:'Мой профиль',
+checkMail:'Проверьте почту: мы отправили письмо для подтверждения.',resetSent:'Если такой email есть, мы отправили ссылку для восстановления.',pwUpdated:'Пароль обновлён.',
+e_creds:'Неверный email или пароль.',e_unconfirmed:'Email ещё не подтверждён. Проверьте почту.',e_exists:'Этот email уже зарегистрирован.',e_weak:'Пароль слишком простой: минимум 8 символов.',e_rate:'Слишком много попыток. Подождите немного.',e_net:'Нет соединения. Попробуйте ещё раз.',e_generic:'Что-то пошло не так. Попробуйте ещё раз.',e_username:'Имя: 3–20 символов, латиница, цифры и _.',e_taken:'Это имя уже занято.',e_match:'Пароли не совпадают.',e_email:'Введите корректный email.',e_file:'Допустимы PNG, JPG, WEBP до {n} МБ.',e_fav:'Выберите от 1 до 5 персонажей.',e_banned:'Аккаунт ограничен администратором.',
+saveChanges:'Сохранить',saved:'Сохранено',avatar:'Аватар',banner:'Баннер',favorites:'Любимые персонажи',favHint:'Выберите от 1 до 5',joined:'Регистрация',noProfile:'Профиль не найден.',noFavs:'Любимые персонажи не выбраны.',needLogin:'Войдите, чтобы открыть эту страницу.',upload:'Загрузить',
+admin:'Админ-панель',dash:'Дашборд',tiers:'Тир-листы',users:'Пользователи',settings:'Настройки сайта',ads:'Объявления',recent:'Последние изменения',totalUsers:'Пользователей',totalChars:'Персонажей',pubNews:'Новостей',actCodes:'Активных кодов',
+notAdmin:'Этот аккаунт не является администратором.',create:'Создать',edit:'Изменить',del:'Удалить',cancel:'Отмена',confirmDel:'Удалить без возможности восстановления?',name:'Имя',team_:'Команда',image:'Изображение',title:'Заголовок',body:'Текст',cover:'Обложка',category:'Категория',pubDate:'Дата публикации',sourceUrl:'Ссылка на источник (необязательно)',publish:'Опубликовано',draft:'Черновик',code:'Код',status:'Статус',expDate:'Срок действия (необязательно)',
+importJson:'Импорт персонажей из content.json',imported:'Импортировано',replaceImg:'Заменить',removeImg:'Удалить',noImg:'Картинки нет.',ban:'Ограничить',unban:'Снять ограничение',banned:'ограничен',approve:'Одобрить',reject:'Отклонить',pending:'Ожидают',approved:'Опубликованы',rejected:'Отклонены',
+saveFail:'Не сохранено: ',needSql:'Таблицы не найдены. Выполните supabase/migrations/001_upgrade.sql в SQL Editor.'});
+add('en',{home:'Home',characters:'Characters',compare:'Compare',news:'News',codes:'Codes',tier:'Tier List',guides:'Guides',builds:'Builds',team:'Find a Team',about:'About',projects:'Projects',
+sub:'Fan-made guide and companion by z4vet',search:'Search',allteams:'All teams',byteam:'By team',byname:'By name',details:'Details',nodesc:'No description yet.',notier:'Tier list not uploaded yet.',zoom:'Tap the image to zoom',choose:'Choose a character',style:'Gameplay style',str:'Strengths',weak:'Weaknesses',tips:'Usage tips',extra:'Additional recommendations',yt:'YouTube guide',noguide:'No guide for this character yet.',nobuild:'No builds for this character yet.',build:'Recommended build',upg:'Upgrades',nick:'Player nickname',rank:'Required rank',pos:'Preferred position',server:'Server',slots:'Occupied team slots',desc:'Description',contact:'Contact info',submit:'Submit for moderation',sent:'Done! Your ad will appear after review.',err:'Please check the form fields.',wait:'Please wait a minute before submitting again.',nodb:'Database is not connected.',all:'All',newest:'Newest first',open:'Most open slots',noads:'No ads yet.',board:'Ads',newad:'Post an ad',about1:'This is an independent fan-made reference website for Kuroko no Basket: Street Rivals EU, created by z4vet. The goal is to collect useful game information in one place.',unoff:'This project is unofficial and is not affiliated with the game\'s developers.',
+fanGuide:'Fan Guide',homeIntro:'Characters, stats, codes and news in one fan-made playbook.',quickAccess:'Quick Access',playbook:'Hit the Court',charactersIntro:'School team rosters',tierIntro:'Character rankings',teamIntro:'Find players to team up with',compareIntro:'Compare two characters\' stats',codesIntro:'Current codes and rewards',newsIntro:'Updates and patches',author:'Author on Telegram',sort:'Sort',noresults:'No characters found. Try changing your search or filters.',navigation:'Main navigation',close:'Close',zoomIn:'Zoom in on the tier list',zoomOut:'Zoom out of the tier list',loading:'Loading…',loadError:'Could not load data. Try refreshing the page.',
+position:'Position',allpos:'All positions',offense:'Offense',defense:'Defense',general:'General',overview:'Overview',noval:'not set',back:'Back',back2:'Back to list',statsEmpty:'Stats have not been entered yet.',
+pickA:'First character',pickB:'Second character',cmpEmpty:'Pick two characters to compare.',higher:'higher',
+newsEmpty:'No news yet.',readMore:'Read',source:'Source',published:'Published',codesEmpty:'No active codes yet.',copy:'Copy',copied:'Copied',reward:'Reward',active:'Active',expired:'Expired',expiresAt:'until',
+Update:'Update',Maintenance:'Maintenance',Event:'Event',Announcement:'Announcement',
+login:'Log in',register:'Sign up',logout:'Log out',email:'Email',password:'Password',password2:'Repeat password',username:'Username',forgot:'Forgot password?',noacc:'No account?',haveacc:'Already have an account?',sendReset:'Send reset link',resetTitle:'New password',saveNew:'Save password',account:'Account',profile:'Profile',myProfile:'My profile',
+checkMail:'Check your inbox: we sent a confirmation email.',resetSent:'If that email exists, we sent a recovery link.',pwUpdated:'Password updated.',
+e_creds:'Wrong email or password.',e_unconfirmed:'Email is not confirmed yet. Check your inbox.',e_exists:'This email is already registered.',e_weak:'Password is too weak: at least 8 characters.',e_rate:'Too many attempts. Please wait a moment.',e_net:'No connection. Please try again.',e_generic:'Something went wrong. Please try again.',e_username:'Username: 3–20 chars, letters, digits and _.',e_taken:'This username is taken.',e_match:'Passwords do not match.',e_email:'Enter a valid email.',e_file:'PNG, JPG or WEBP up to {n} MB only.',e_fav:'Pick between 1 and 5 characters.',e_banned:'This account is restricted by an administrator.',
+saveChanges:'Save changes',saved:'Saved',avatar:'Avatar',banner:'Banner',favorites:'Favorite characters',favHint:'Pick 1 to 5',joined:'Joined',noProfile:'Profile not found.',noFavs:'No favorite characters selected.',needLogin:'Log in to open this page.',upload:'Upload',
+admin:'Admin panel',dash:'Dashboard',tiers:'Tier Lists',users:'Users',settings:'Site Settings',ads:'Team ads',recent:'Recent changes',totalUsers:'Users',totalChars:'Characters',pubNews:'Published news',actCodes:'Active codes',
+notAdmin:'This account is not an administrator.',create:'Create',edit:'Edit',del:'Delete',cancel:'Cancel',confirmDel:'Delete permanently?',name:'Name',team_:'Team',image:'Image',title:'Title',body:'Content',cover:'Cover image',category:'Category',pubDate:'Publication date',sourceUrl:'Source URL (optional)',publish:'Published',draft:'Draft',code:'Code',status:'Status',expDate:'Expiration date (optional)',
+importJson:'Import characters from content.json',imported:'Imported',replaceImg:'Replace',removeImg:'Remove',noImg:'No image.',ban:'Restrict',unban:'Lift restriction',banned:'restricted',approve:'Approve',reject:'Reject',pending:'Pending',approved:'Published',rejected:'Rejected',
+saveFail:'Not saved: ',needSql:'Tables not found. Run supabase/migrations/001_upgrade.sql in the SQL Editor.'});
+// Атрибуты: имена не переводятся. col = колонка БД
+const ATTRS=[['close','Close-Range Shot','off'],['mid','Mid-Range Shot','off'],['three','3 Pointer','off'],['dunk','Dunk','off'],['layup','Layup','off'],
+['reb','REB','def'],['blk','BLK','def'],['contest','Contest','def'],['stl','STL','def'],
+['pass','Pass','gen'],['strength','Strength','gen'],['contest_res','Contest Resistance','gen'],['vertical','Vertical','gen'],['run','Run','gen'],['dribble','Dribble','gen']].map(([k,name,g])=>({k,name,g,col:'cb_'+k}));
+const POS=['PG','SG','SF','PF','C'],CATS=['Update','Maintenance','Event','Announcement'],MAXV=240;
+// Шкала статов: 100 = стандартная граница, значения выше 100 допустимы и показываются точно
+add('ru',{scaleNote:'0–100 — стандартная шкала. Значения выше 100 показаны точно и выделены.',over:'выше 100',overCount:'{n} выше 100',peak:'Пик',heroKicker:'Неофициальный фан-справочник · EU',statChars:'персонажей',statTeams:'команд',statPos:'позиций',teamsTitle:'Школы',explore:'Смотреть персонажей',menu:'Меню',ref:'Стандарт · 100',admScale:'100 — стандарт; выше 100 допустимо (до {n})',statRanking:'Рейтинг по характеристикам',statRankingIntro:'Выберите характеристику — персонажи выстроятся от самого высокого значения к самому низкому. Первые три места выделены.',rankBy:'Характеристика'});
+add('en',{scaleNote:'0–100 is the standard scale. Values above 100 are shown exactly and highlighted.',over:'above 100',overCount:'{n} above 100',peak:'Peak',heroKicker:'Unofficial fan playbook · EU',statChars:'characters',statTeams:'teams',statPos:'positions',teamsTitle:'Schools',explore:'Browse characters',menu:'Menu',ref:'Standard · 100',admScale:'100 is standard; above 100 allowed (up to {n})',statRanking:'Attribute leaderboard',statRankingIntro:'Pick an attribute to rank every character from highest to lowest. The top three places are highlighted.',rankBy:'Attribute'});
+add('ru',{retry:'Повторить'});add('en',{retry:'Retry'});
+
+add('ru',{
+ discord:'Discord',
+ aboutLead:'ZAVET — независимый хаб и справочник по Kuroko no Basket: Street Rivals EU: база персонажей, сравнение статов, команды, вопросы и ответы, профили игроков и Rival IQ.',
+ feat_chars_t:'Персонажи и сравнение',feat_chars_d:'15 характеристик, радар-графики и сравнение двух игроков.',
+ feat_teams_t:'Команды и набор',feat_teams_d:'Создание команд, роли (Leader, Co-Leader, Member), статус набора и фильтр по рангу.',
+ feat_qa_t:'Вопросы и ответы',feat_qa_d:'Поиск, фильтры «Без ответа» и «Активные», принятие лучшего ответа и полезные голоса.',
+ feat_prof_t:'Профили и конструктор',feat_prof_d:'Загрузка аватара, настройка порядка и видимости блоков профиля с лайв-превью.',
+ feat_ranks_t:'Ранги и значки',feat_ranks_d:'Единая шкала из 34 рангов (Silver, Gold, Purple, Red) и переключатели значков у ника.',
+ feat_iq_t:'Rival IQ',feat_iq_d:'Репутация за принятые ответы и полезные оценки других игроков с защитой от накрутки.',
+ feat_notif_t:'Уведомления',feat_notif_d:'Оповещения об ответах, лучших решениях и заявках в команду со счётчиком в шапке.',
+ feat_ui_t:'Язык и тема',feat_ui_d:'Мгновенное переключение RU/EN и тёмной/светлой темы с учётом prefers-reduced-motion.',
+ bio:'О себе (био)',bioPh:'Коротко о стиле игры, позиции или прайм-тайме (до 300 символов)',
+ rankLabel:'Ранг',rankNone:'Не указан',communityRank:'Профильный ранг (сообщество)',verifiedRank:'Подтверждён админом',
+ rivalIq:'Rival IQ',rivalIqHelp:'Начисляется сервером за принятые ответы (+10) и полезные оценки (+1) от других игроков.',
+ showTeamBadge:'Показывать значок команды рядом с ником',showRankBadge:'Показывать значок ранга рядом с ником',
+ profileLayout:'Конструктор профиля',layoutHint:'Включайте блоки и меняйте их порядок. Превью обновляется сразу.',
+ block_favorites:'Любимые персонажи',block_rank:'Ранг',block_bio:'О себе',block_team:'Команда',
+ livePreview:'Лайв-превью профиля',moveUp:'Выше',moveDown:'Ниже',
+ uploadAvatar:'Загрузить аватар',removeAvatar:'Удалить аватар',uploadLogo:'Загрузить логотип',removeLogo:'Удалить логотип',
+ imgHint:'PNG, JPG или WEBP до 2 МБ',suspendedUntil:'Ограничен до',
+ recruitingOpen:'Набор открыт',recruitingClosed:'Набор закрыт',minRank:'Мин. ранг',rankTooLow:'Нужен ранг от {r}',
+ roleLeader:'Leader',roleCoLeader:'Co-Leader',roleMember:'Member',promoteCo:'Сделать Co-Leader',demoteMem:'Снять до Member',
+ helpful:'Полезно',pinned:'Закреплено',editTeam:'Настройки команды',teamLogo:'Логотип команды',teamPage:'Страница команды',
+ adm_overview:'Обзор',adm_mod:'Модерация',adm_ann:'Анонсы',adm_home:'Главная / О проекте',adm_log:'Журнал действий',
+ adm_teams:'Команды',adm_questions:'Вопросы',adm_reason:'Причина (мин. 3 символа)',adm_confirm:'Подтвердить действие',
+ adm_banPerm:'Бан навсегда',adm_banTemp:'Врем. бан (дни)',adm_unban:'Снять ограничение',
+ adm_hide:'Скрыть',adm_show:'Восстановить',adm_pin:'Закрепить',adm_unpin:'Открепить',
+ adm_7d:'Новые за 7д',adm_30d:'Новые за 30д',adm_recruiting:'Открыт набор',adm_unans:'Без ответов',adm_hidden:'Скрыто',
+ adm_noData:'Пока нет записей.',adm_addAnn:'Создать анонс',adm_linksNote:'Только https:// или #/ ссылки',
+ qa_solved:'Решён',qa_unans:'Без ответа',qa_old:'Сначала старые',uploading:'Загрузка файла…',rankYours:'Ваш ранг: {r}',rankNeedProfile:'Укажите ранг в профиле'
+});
+add('en',{
+ discord:'Discord',
+ aboutLead:'ZAVET is an independent community hub & playbook for Kuroko no Basket: Street Rivals EU: character database, stat comparison, teams, Q&A, player profiles, and Rival IQ.',
+ feat_chars_t:'Characters & Compare',feat_chars_d:'15 attributes, radar charts, and head-to-head comparison.',
+ feat_teams_t:'Teams & Recruitment',feat_teams_d:'Create teams, manage Leader / Co-Leader / Member roles, recruitment status, and min rank.',
+ feat_qa_t:'Questions & Answers',feat_qa_d:'Search, Unanswered & Active filters, best answer selection, and helpful votes.',
+ feat_prof_t:'Profiles & Builder',feat_prof_d:'Custom avatar upload, toggleable & reorderable profile blocks with live preview.',
+ feat_ranks_t:'Ranks & Badges',feat_ranks_d:'Unified 34-rank scale (Silver, Gold, Purple, Red) with optional badges next to your name.',
+ feat_iq_t:'Rival IQ',feat_iq_d:'Server-computed reputation from accepted answers (+10) and helpful votes (+1) with anti-abuse.',
+ feat_notif_t:'Notifications',feat_notif_d:'Alerts for question answers, accepted solutions, and team requests with unread counter.',
+ feat_ui_t:'Language & Theme',feat_ui_d:'Instant RU/EN switch and dark/light theme respecting prefers-reduced-motion.',
+ bio:'Bio',bioPh:'Playstyle, main position, or prime time (max 300 chars)',
+ rankLabel:'Rank',rankNone:'Not set',communityRank:'Community rank (self-selected)',verifiedRank:'Admin verified',
+ rivalIq:'Rival IQ',rivalIqHelp:'Computed server-side from accepted answers (+10) and helpful votes (+1) from other players.',
+ showTeamBadge:'Show team badge next to nickname',showRankBadge:'Show rank badge next to nickname',
+ profileLayout:'Profile builder',layoutHint:'Toggle blocks and reorder them. Live preview updates immediately.',
+ block_favorites:'Favorite characters',block_rank:'Rank',block_bio:'Bio',block_team:'Team',
+ livePreview:'Live profile preview',moveUp:'Move up',moveDown:'Move down',
+ uploadAvatar:'Upload avatar',removeAvatar:'Remove avatar',uploadLogo:'Upload logo',removeLogo:'Remove logo',
+ imgHint:'PNG, JPG or WEBP up to 2 MB',suspendedUntil:'Suspended until',
+ recruitingOpen:'Open for Recruitment',recruitingClosed:'Closed',minRank:'Min. rank',rankTooLow:'Requires rank {r}+',
+ roleLeader:'Leader',roleCoLeader:'Co-Leader',roleMember:'Member',promoteCo:'Make Co-Leader',demoteMem:'Set Member',
+ helpful:'Helpful',pinned:'Pinned',editTeam:'Team settings',teamLogo:'Team logo',teamPage:'Team page',
+ adm_overview:'Overview',adm_mod:'Moderation',adm_ann:'Announcements',adm_home:'Home / About',adm_log:'Action log',
+ adm_teams:'Teams',adm_questions:'Questions',adm_reason:'Reason (min 3 chars)',adm_confirm:'Confirm action',
+ adm_banPerm:'Permanent ban',adm_banTemp:'Temp ban (days)',adm_unban:'Lift restriction',
+ adm_hide:'Hide',adm_show:'Restore',adm_pin:'Pin',adm_unpin:'Unpin',
+ adm_7d:'New (7d)',adm_30d:'New (30d)',adm_recruiting:'Recruiting',adm_unans:'Unanswered',adm_hidden:'Hidden',
+ adm_noData:'No entries yet.',adm_addAnn:'Create announcement',adm_linksNote:'Only https:// or #/ links allowed',
+ qa_solved:'Solved',qa_unans:'Unanswered',qa_old:'Oldest first',uploading:'Uploading file…',rankYours:'Your rank: {r}',rankNeedProfile:'Set your rank in profile'
+});
+
+add('ru',{materials:'Гайды и билды',oneGuide:'Гайд',openGuide:'Открыть гайд',guideUrl:'Ссылка на гайд',creditLabel:'Автор · ник без by (необязательно)',legacyMaterial:'Сохранённый текст останется при редактировании.',linkError:'Укажите корректную ссылку https://',guideRequired:'Добавьте ссылку на гайд.',imageRequired:'Выберите изображение для билда.',materialsConflict:'Материалы изменились. Откройте редактор заново.'});
+add('en',{materials:'Guides and builds',oneGuide:'Guide',openGuide:'Open guide',guideUrl:'Guide URL',creditLabel:'Author · nickname without by (optional)',legacyMaterial:'Previously saved text will be preserved.',linkError:'Enter a valid HTTPS link.',guideRequired:'Add a guide link.',imageRequired:'Select a build image.',materialsConflict:'Content changed. Please reopen the editor.'});
